@@ -2,20 +2,35 @@
 
 > [Koa](https://github.com/koajs/koa) based framework for deploying RESTful APIs easily
 
+* Highly extensible/editable
+* Native support for [mongoose](https://github.com/Automattic/mongoose) and [ORM](https://github.com/dresende/node-orm2)
+* One line to deploy an API Rest from a Model
+* Tested with [koa-router](https://github.com/alexmingoia/koa-router/tree/master/) but it'll work with almost any router that provides get|post|put|delete operations.
+* Tested with [koa-bodyparser](https://github.com/koajs/bodyparser) 
+* Todo features are listed in [\#1](https://github.com/dicearr/koa-rester/issues/1)
+
+## Installation
+ 
+```
+$ npm install koa-rester
+```
+
+
 ## Usage
 ```javascript
 const router = new Router();
+const base = 'test';
 
 router.use(bodyParser());
-rester = new Rester({ router });
+rester = new Rester({ router, base });
 
 // Expose GET, POST /test/resource 
 //        GET, PATCH, DELETE /test/resource/:id
-rester.add(model, 'test/resource').rest();
+rester.add(model, 'resource').rest();
 
 // Expose GET /test/resource1 
 //        GET /test/resource1/:id
-rester.add(model1, 'test/resource1').list().get();
+rester.add(model1, 'resource1').list().get();
 
 new Koa()
   .use(r.routes())
@@ -35,7 +50,7 @@ More complex examples, with model definitions included, are located in the [wiki
     * [Rester](#exp_module_koa-rester--Rester) ⏏
         * [new Rester(options)](#new_module_koa-rester--Rester_new)
         * _instance_
-            * [.add(model, base)](#module_koa-rester--Rester+add) ⇒ <code>Rester</code>
+            * [.add(model, name)](#module_koa-rester--Rester+add) ⇒ <code>Rester</code>
             * [.rest(options)](#module_koa-rester--Rester+rest) ⇒ <code>Rester</code>
             * [.list(options)](#module_koa-rester--Rester+list) ⇒ <code>Rester</code>
             * [.post(options)](#module_koa-rester--Rester+post) ⇒ <code>Rester</code>
@@ -65,7 +80,7 @@ Create a new Rester.
 
 <a name="module_koa-rester--Rester+add"></a>
 
-#### rester.add(model, base) ⇒ <code>Rester</code>
+#### rester.add(model, name) ⇒ <code>Rester</code>
 **Kind**: instance method of <code>[Rester](#exp_module_koa-rester--Rester)</code>  
 **Returns**: <code>Rester</code> - A new Rester instance configured with the given model and
 base.  
@@ -73,7 +88,7 @@ base.
 | Param | Type | Description |
 | --- | --- | --- |
 | model | <code>Object</code> | The persistence layer Model object. |
-| base | <code>String</code> | Base URL from which the resource API will be built. |
+| name | <code>String</code> | The resource name used to build the resource URI |
 
 <a name="module_koa-rester--Rester+rest"></a>
 
