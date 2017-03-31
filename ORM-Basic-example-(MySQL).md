@@ -41,10 +41,12 @@ orm.connect('mysql://root@localhost:3306/test', (err, db) => {
 
 function start(model) {
   const router = new Router();
+  const base = 'test';
+
   router.use(bodyParser());
-  rester = new Rester({ router });
+  rester = new Rester({ router, base });
   
-  rester.add(model, 'test/resource').rest();
+  rester.add(model, 'resource').rest();
   
   new Koa()
     .use(router.routes())
