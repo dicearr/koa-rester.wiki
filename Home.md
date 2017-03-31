@@ -1,14 +1,5 @@
 # koa-rester
 
-> [Koa](https://github.com/koajs/koa) based framework for deploying RESTful APIs easily
-
-* Highly extensible/editable
-* Native support for [mongoose](https://github.com/Automattic/mongoose) and [ORM](https://github.com/dresende/node-orm2)
-* One line to deploy an API Rest from a Model
-* Tested with [koa-router](https://github.com/alexmingoia/koa-router/tree/master/) but it'll work with almost any router that provides get|post|put|delete operations.
-* Tested with [koa-bodyparser](https://github.com/koajs/bodyparser) 
-* Todo features are listed in [\#1](https://github.com/dicearr/koa-rester/issues/1)
-
 ## Installation
  
 ```
@@ -77,6 +68,8 @@ Create a new Rester.
 | options.router | <code>Object</code> | The koa express style router. Any router that supports get, post, put, patch and delete operations. |
 | options.model | <code>Object</code> | The persistence layer model. It can be included here or by using the add() function. Use add function if the rester itself is going to be used to export multiple resources. |
 | options.base | <code>String</code> | The resource base url. It can be included here or by using the add() function. Use add function if the rester itself is going to be used to export multiple resources. |
+| options.before | <code>function</code> | A koa middleware to be executed before each single rest request. It can be added in get, post, put, delete, list and rest options. |
+| options.after | <code>function</code> | A koa middleware to be executed after each single rest request. It can be added in get, post, put, delete, list and rest options. |
 
 <a name="module_koa-rester--Rester+add"></a>
 
