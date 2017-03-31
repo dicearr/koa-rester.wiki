@@ -26,10 +26,12 @@ mongoose.connect('mongodb://localhost/test');
 mongoose.connection.on('error', console.error);
 
 const router = new Router();
+const base = 'test';
+
 router.use(bodyParser());
 rester = new Rester({ router });
 
-rester.add(model, 'test/resource').rest();
+rester.add(model, 'resource').rest();
 
 new Koa()
   .use(router.routes())
