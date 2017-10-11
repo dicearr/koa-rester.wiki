@@ -12,7 +12,7 @@ $ npm install koa-rester
 const koa = new Koa()
 const rester = new Rester({
   persistence: require('kr-persistence-inmemory'),
-  routerOptions: { prefix: 'api' } // base path is /api
+  routerOptions: { prefix: '/api' } // base path is /api
 })
 
 koa.use(bodyParser())
